@@ -1,49 +1,146 @@
-# GitPulse
+# ⚡ GitPulse
 
-Create labeled test commits to see how Git history looks across dates, weekdays, and repeated runs. Use a disposable repository to experiment with calendar views or test a Git dashboard.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Stars](https://img.shields.io/github/stars/Saidev007/GitPulse?style=social)
 
-**Python 3.10+ · Git · No Python dependencies**
+A lightweight Python CLI for testing Git commit dates, exploring commit history and automating scheduled test commits.
 
-## Quick start
+## 🚀 Features
 
-Start with a trusted test repository you own. It needs a clean `main` branch, an initial commit, and a working `origin/main` with push access. Configure your Git name and email first. Keep GitPulse and your test clone in separate folders.
+- Specific date selection
+- Today's commits
+- Custom date ranges
+- Weekday selection
+- Automatic daily scheduling
+- Duplicate daily entry prevention
+- No external Python dependencies
 
-From the folder containing `gitpulse.py`, replace the example path with your local test clone.
+## 📥 Download
+
+[Download GitPulse ZIP](https://github.com/Saidev007/GitPulse/archive/refs/heads/main.zip)
+
+Extract the ZIP and open a terminal inside the extracted folder.
+
+Alternatively, clone using Git:
 
 ```powershell
-python gitpulse.py --setup "C:\Projects\test-repo"
+git clone https://github.com/Saidev007/GitPulse.git
+cd GitPulse
+```
+
+## 📋 Requirements
+
+- [Python 3.10+](https://www.python.org/downloads/)
+- [Git](https://git-scm.com/downloads)
+- GitHub account
+- Windows for automatic scheduling
+
+## ⚙️ Setup
+
+Create a separate test repository on GitHub with README enabled and `main` as its default branch.
+
+Replace YOUR_USERNAME with your GitHub username.
+
+```powershell
+git clone https://github.com/YOUR_USERNAME/test-repo.git ../test-repo
+```
+
+Configure GitPulse:
+
+```powershell
+python gitpulse.py --setup "../test-repo"
+```
+
+Ensure Git authentication and your Git username and email are configured.
+
+## ▶️ Usage
+
+Launch GitPulse:
+
+```powershell
 python gitpulse.py
 ```
 
-Setup saves the path and origin URL in `~/.gitpulse/config.json`. Keep this file private. Use Git's credential manager or SSH for authentication.
+### Available Options
 
-## Choose a mode
+| Option | Function |
+|--------|----------|
+| 1 | Specific date |
+| 2 | Today |
+| 3 | Custom date range and weekdays |
+| 4 | Enable automatic daily tests |
+| 5 | Disable automatic daily tests |
+| 0 | Exit |
 
-| Key | Operation | Example |
-| --- | --- | --- |
-| 1 | Specific author date | 2025-01-15 |
-| 2 | Today | One entry by default |
-| 3 | Inclusive range | Enter 1,3,5 for Monday, Wednesday and Friday |
-| 4 | Schedule a daily test on Windows | 8 PM local time starting tomorrow |
-| 5 | Remove the Windows task | Stops future runs |
-| 0 | Exit | Leaves the repository unchanged |
+### Example
 
-For a first preview, choose **2**, press Enter for one commit, then press Enter again to cancel. Typing **PUSH** instead creates the commits and pushes them to the selected repository's main branch.
+Select option `1` and enter:
 
-## What changes?
+- Date: `2025-06-15`
+- Number of test commits: `1`
+- Confirmation: `PUSH`
 
-Each generated commit appends a line to `gitpulse-tests.txt`. The author date reflects your selection. The committer date and the timestamp inside the file record when the entry was created. Use these fixtures for testing and keep generated history clearly identified.
+Dates use the YYYY-MM-DD format.
 
-GitPulse checks the branch, origin and working tree before writing. If a push fails, local commits may remain. Review `git status` and `git log -5` in the target before retrying.
+## 🤖 Automatic Scheduling
 
-## Windows scheduling
+Option 4 registers a Windows scheduled task.
 
-Option 4 requires confirmation and registers **GitPulseDailyTest** under your Windows account. It copies the script to `~/.gitpulse/gitpulse_daily.py`. Keep Python and Git installed, stay signed in, and make sure Git can push without prompting. A missed run can start later when Windows is available. The job skips a second daily entry for the same date. See `~/.gitpulse/daily.log` for results.
+- Runs at 8 PM local time
+- Starts the following day
+- Requires a signed-in Windows session
+- Generates one labelled daily test commit
+- Can be disabled using option 5
 
-Disable scheduling before changing repositories or upgrading. After disabling, move the saved config and script copy aside before setting up a different target.
+Windows task registration is experimental and requires further testing.
 
-## Development
+## 🧪 Running Tests
 
-Run `python -m unittest -v` from this directory. Tests use disposable local Git repositories and require no GitHub account. They exercise date selection, cancellation, dirty working trees and daily duplicate prevention. Windows task registration needs a separate Windows check.
+```powershell
+python -m unittest -v
+```
 
-Bug reports are welcome. Include your operating system, Python version, Git version and steps to reproduce. Remove private paths, tokens and remote URLs before posting.
+The included tests use temporary local repositories without accessing GitHub.
+
+## 🛠️ Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Python not recognized | Install Python and enable PATH |
+| Git not recognized | Install Git |
+| Authentication failed | Sign in to GitHub through Git Credential Manager |
+| Dirty working tree | Review pending changes using git status |
+| Repository mismatch | Verify your configured repository and origin |
+
+## ⚠️ Responsible Usage
+
+GitPulse is designed for educational purposes, Git history testing and dashboard development.
+
+Generated commits are explicitly labelled as test activity. Do not use them to misrepresent genuine development experience.
+
+Use only repositories you own or have permission to modify.
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make and test your changes.
+4. Submit a pull request.
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+
+## 👨‍💻 Author
+
+**Sai Sharan Kn**
+
+[GitHub](https://github.com/Saidev007)
+
+---
+
+⭐ If you find GitPulse useful, consider starring the repository!
